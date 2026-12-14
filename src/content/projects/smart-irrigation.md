@@ -1,5 +1,5 @@
 ---
-title: "9-Station ESPHome Irrigation Controller"
+title: "Smart Irrigation Controller"
 summary: "Custom ESP32 controller replacing an old Hunter controller with Home Assistant/HomeKit integration."
 date: 2026-12-11
 category: "Embedded & PCB"
