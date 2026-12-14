@@ -1,16 +1,52 @@
 ---
----
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+<BaseLayout title="Simon J. McLaurin | Engineering Portfolio">
+  <section class="mb-14">
+    <h1 class="text-3xl font-bold tracking-tight text-zinc-100 mb-3">
+      Simon J. McLaurin
+    </h1>
+    <p class="text-zinc-400 leading-relaxed max-w-2xl">
+      Student at Wake STEM Early College High School and NCSU &amp; Lead Programmer for FRC Team 5518.
+      Has experience designing custom KiCad PCBs, embedded ESP32 hardware, autonomous robotics control systems.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-6">
+      My Projects
+    </h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {sortedProjects.map((project) => (
+        <a
+          href={`/projects/${project.id}`}
+          class="group block border border-zinc-800 bg-zinc-900/50 rounded-lg p-5 hover:border-emerald-500/60 transition"
+        >
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+            <span>{project.data.category}</span>
+            <span class="text-emerald-400/90">{project.data.status}</span>
+          </div>
+          <h3 class="text-lg font-semibold text-zinc-100 group-hover:text-emerald-400 transition mb-2">
+            {project.data.title}
+          </h3>
+          <p class="text-sm text-zinc-400 line-clamp-3 mb-4">
+            {project.data.summary}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {project.data.stack.map((tech) => (
+              <span class="text-xs font-mono bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

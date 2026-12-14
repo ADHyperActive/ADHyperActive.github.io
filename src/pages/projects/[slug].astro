@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<BaseLayout
+  title={`${project.data.title} | Simon McLaurin`}
+  description={project.data.summary}
+>
+  <article>
+    <div class="mb-8 border-b border-zinc-800 pb-6">
+      <div class="flex items-center gap-3 text-xs font-mono text-zinc-400 mb-3">
+        <span>{project.data.category}</span>
+        <span>&bull;</span>
+        <span>{project.data.date.toISOString().slice(0, 10)}</span>
+        {project.data.repoUrl && (
+          <>
+            <span>&bull;</span>
+            <a
+              href={project.data.repoUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-emerald-400 hover:underline"
+            >
+              GitHub Repo &nearr;
+            </a>
+          </>
+        )}
+      </div>
+      <h1 class="text-3xl font-bold text-zinc-100 mb-4">{project.data.title}</h1>
+      <div class="flex flex-wrap gap-2">
+        {project.data.stack.map((tech) => (
+          <span class="text-xs font-mono bg-zinc-800 text-zinc-300 px-2.5 py-1 rounded">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="prose prose-invert prose-zinc max-w-none leading-relaxed">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
