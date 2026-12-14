@@ -6,6 +6,9 @@ category: "Embedded & PCB"
 status: "Deployed"
 stack: ["KiCad", "ESP32", "ESPHome", "Home Assistant"]
 featured: true
+image: ../../assets/sprinkler-controller.image.1.JPEG
+imageAlt: "Custom 9-station irrigation controller with LCD, rotary encoder and relay board"
+video: /media/sprinkler-controller.mp4
 ---
 
 ## Project Overview
