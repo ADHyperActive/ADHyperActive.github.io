@@ -10,10 +10,12 @@ const projects = defineCollection({
       summary: z.string(),
       date: z.coerce.date(),
       category: z.enum([
-        'Embedded & PCB',
-        'Robotics & Control',
-        'Systems & Software',
-        'Mechanical & CAD',
+        'Embedded',
+        'Robotics',
+        'Software',
+        'Mechanical',
+        'CAD',
+        'Other'
       ]),
       status: z.enum(['Deployed', 'In Progress', 'Archived']).default('Deployed'),
       stack: z.array(z.string()),
@@ -24,6 +26,26 @@ const projects = defineCollection({
       imageAlt: z.string().optional(),
       // URL path (e.g. /media/clip.mp4) served from public/.
       video: z.string().optional(),
+      // 3D models (STL) served from public/, rendered with the <cad-viewer> element.
+      cad: z
+        .array(
+          z.object({
+            src: z.string(),
+            label: z.string().optional(),
+            height: z.number().optional(),
+          }),
+        )
+        .optional(),
+      // PDFs served from public/, rendered with the <pdf-embed> element.
+      documents: z
+        .array(
+          z.object({
+            src: z.string(),
+            label: z.string(),
+            height: z.number().optional(),
+          }),
+        )
+        .optional(),
     }),
 });
 

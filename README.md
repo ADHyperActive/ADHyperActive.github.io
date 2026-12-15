@@ -1,43 +1,76 @@
-# Astro Starter Kit: Minimal
+# Engineering Portfolio
+
+Personal engineering portfolio for Simon J. McLaurin: electrical engineering,
+embedded systems, PCB design and robotics.
+
+Built with [Astro](https://astro.build) and Tailwind CSS. Static output,
+deployed to GitHub Pages via `.github/workflows/deploy.yml`.
+
+## Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Project content
 
-## 🚀 Project Structure
+Each project is a Markdown file in `src/content/projects/`. Frontmatter is
+validated by the schema in `src/content.config.ts`:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```yaml
+title: "9-Station ESPHome Irrigation Controller"
+summary: "One-line description shown on the project card."
+date: 2026-12-11
+category: "Embedded & PCB" # Embedded & PCB | Robotics & Control | Systems & Software | Mechanical & CAD
+status: "Deployed" # Deployed | In Progress | Archived
+stack: ["KiCad", "ESP32", "ESPHome"]
+repoUrl: "https://github.com/..." # optional
+featured: true # optional
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Media
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Media attached through frontmatter appears in the **Media** section at the end
+of the project page:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```yaml
+# Optimized through Astro's image pipeline; path is relative to the Markdown file.
+image: ../../assets/photo.JPEG
+imageAlt: "Description for screen readers"
+# Files served as-is from public/.
+video: /media/clip.mp4
+cad:
+  - src: /cad/enclosure.stl
+    label: Enclosure (STL)
+documents:
+  - src: /docs/schematic.pdf
+    label: Schematic (PDF)
+```
 
-## 🧞 Commands
+CAD files (`.stl`) render in an interactive 3D viewer (`<cad-viewer>`,
+three.js is loaded lazily only when a model is present). PDFs render with an
+inline preview plus a download link (`<pdf-embed>`).
 
-All commands are run from the root of the project, from a terminal:
+### Inline media
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The same elements can be dropped anywhere inside a project's Markdown text as
+raw HTML:
 
-## 👀 Want to learn more?
+```md
+![Caption](/media/photo.jpg)
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+<video controls src="/media/clip.mp4"></video>
+
+<cad-viewer src="/cad/enclosure.stl" height="480"></cad-viewer>
+
+<pdf-embed src="/docs/schematic.pdf" label="Schematic" height="600"></pdf-embed>
+```
+
+Relative image paths (e.g. `../../assets/photo.JPEG`) also work inline and are
+optimized automatically.
+
+Suggested folders: `public/media/` for video and photos, `public/cad/` for STL
+models, `public/docs/` for PDFs.

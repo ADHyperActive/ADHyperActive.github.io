@@ -52,7 +52,10 @@ const { Content } = await render(project);
       <Content />
     </div>
 
-    {(project.data.image || project.data.video) && (
+    {(project.data.image ||
+      project.data.video ||
+      project.data.cad?.length ||
+      project.data.documents?.length) && (
       <section class="mt-14 border-t border-zinc-800 pt-8">
         <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-6">Media</h2>
 
@@ -74,7 +77,32 @@ const { Content } = await render(project);
             </video>
           </figure>
         )}
+
+        {project.data.cad?.map((model) => (
+          <div class="mb-10">
+            {model.label && (
+              <p class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">
+                {model.label}
+              </p>
+            )}
+            <cad-viewer src={model.src} height={model.height ?? 480}></cad-viewer>
+          </div>
+        ))}
+
+        {project.data.documents?.map((document) => (
+          <div class="mb-10">
+            <pdf-embed
+              src={document.src}
+              label={document.label}
+              height={document.height ?? 600}
+            ></pdf-embed>
+          </div>
+        ))}
       </section>
     )}
   </article>
 </BaseLayout>
+
+<script>
+  import '../../scripts/media-elements';
+</script>
