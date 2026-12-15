@@ -10,7 +10,7 @@ status: "In Progress"
 stack: ["KiCad", "ESP32", "C++"]
 
 # OPTIONAL FIELDS (delete or leave commented out if not applicable)
-# repoUrl: "https://github.com/ADHyperActive/repo-name"
+# repoUrl: "https://github.com/simonmclaurin/repo-name"
 featured: false
 ---
 
